@@ -128,7 +128,7 @@ type PostDaRodada = {
 let rodando = false;
 
 /**
- * Uma rodada do publicador (o worker chama a cada minuto).
+ * Uma rodada do publicador (o worker chama a cada OPI_PUBLICADOR_INTERVAL_MS, padrão 15 min).
  *
  * 1. Pega os posts aprovados com agendadoPara <= agora que ainda têm destino por sair.
  * 2. Post APROVADO é travado com updateMany APROVADO -> PUBLICANDO (só segue se count === 1); assim a tela

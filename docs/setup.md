@@ -124,7 +124,8 @@ Optional, for tuning the polling reconciler (defaults are fine to start):
 
 | Variable | Default | What it does |
 | --- | --- | --- |
-| `COMMENT_POLL_INTERVAL_MS` | `300000` | How often the worker sweeps for missed comments (5 min). |
+| `COMMENT_POLL_INTERVAL_MS` | `900000` | How often the worker sweeps for missed comments (15 min). Keep it above 5 min so a Neon free-tier compute can suspend. |
+| `OPI_PUBLICADOR_INTERVAL_MS` | `900000` | How often the OPI publisher checks the approved calendar (15 min, same window as the comment sweep). Minimum 1 min. |
 | `COMMENT_POLL_MAX_PER_SWEEP` | `30` | Max new comments each campaign acts on per sweep. Keep it conservative; higher gets closer to Instagram's rate limits. |
 | `COMMENT_POLL_LOOKBACK_HOURS` | `72` | How far back a sweep considers comments. |
 
